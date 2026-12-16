@@ -21,7 +21,7 @@ const SITE_DATA = {
   nav: {
     brand: "PORTO '26",
     links: ["About","Schedule","Sponsors","Venue","FAQ"],
-    cta: "Register Now"
+    cta: "Registration Closed"
   },
   hero: {
     eyebrow: "Blitz Rugby Club Presents",
@@ -30,7 +30,7 @@ const SITE_DATA = {
     subtitle: "National Touch Rugby Tournament",
     date: "19 & 20 December 2026",
     venue: "Hevea Arena RRIM, Sungai Buloh",
-    cta1: "Register Your Team",
+    cta1: "Registration Closed",
     cta2: "Become a Sponsor",
     countdownTarget: "2026-12-19T08:00:00"
   },
@@ -118,7 +118,7 @@ const SITE_DATA = {
     { q: "Who can participate in Porto 2026?", a: "Porto 2026 is open to boys and girls teams across all age categories — U8 Mixed, U10 Girls, U12 Girls, U12 Boys, and U16 Girls. Teams from any school, club, or community group across Malaysia are welcome. No previous tournament experience needed!" },
     { q: "What are the team sizes?", a: "Touch rugby is played 6v6. Each team should register a squad of 8–12 players to allow for substitutions." },
     { q: "What is touch rugby? Is it different from regular rugby?", a: "Touch rugby is a non-contact version of rugby where a 'touch' replaces a tackle. It's fast, fun, and perfect for all ages. No tackling, no scrums, no lineouts — just running, passing and teamwork. It's one of the fastest growing sports in Malaysia!" },
-    { q: "How do we register our team?", a: "Registration for Porto '26 is <strong>open now</strong>! Spots are allocated on a first come, first served basis, so don't wait — fill in the team entry form to secure your place." },
+    { q: "How do we register our team?", a: "Registration for Porto '26 is now <strong>closed</strong>. Thank you to all the teams that signed up! You can follow the fixtures, results and standings live on <a href='https://tournifyapp.com/live/porto26/schedule' target='_blank' rel='noopener' style='color:inherit;text-decoration:underline;font-weight:600'>Tournify ↗</a>" },
     { q: "How can my company become a sponsor?", a: "We have five tiers — Diamond to Amber — ranging from RM2,500 to RM25,000. Each offers strong brand visibility and community goodwill. Download our sponsorship brief or contact Ameirul at +6 019-241 5387." },
     { q: "Can I volunteer at the tournament?", a: "Yes! We love volunteers. From match officials to event crew, there's a role for everyone. Reach out via the contact section below and join the Porto '26 family." }
   ],
@@ -350,6 +350,9 @@ section{padding:80px 2rem}
 .register-cta p{font-size:15px;color:rgba(0,0,0,.6);max-width:520px;margin:0 auto 2rem;line-height:1.7}
 .btn-dark{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:2px;text-transform:uppercase;background:var(--black);color:var(--teal);padding:14px 36px;border:none;cursor:pointer;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);transition:all .2s}
 .btn-dark:hover{background:var(--mid2);transform:translateY(-2px)}
+.is-closed,.is-closed:hover{opacity:.5;cursor:not-allowed;pointer-events:none;transform:none}
+.tournify-btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.tournify-btn img{display:block}
 
 /* ---- CONTACT ---- */
 .contact-inner{max-width:720px;margin:0 auto;text-align:center}
@@ -405,18 +408,18 @@ footer{background:#050505;border-top:1px solid rgba(29,191,171,.08);padding:2.5r
     <img id="nav-logo-img" src="https://res.cloudinary.com/dzpcl4hq2/image/upload/v1777638059/Porto_2026_logo-removebg-preview_e3pvaz.png" alt="Porto 2026" style="height:42px;width:auto;display:block;background:none">
   </a>
   <ul class="nav-links" id="nav-links"></ul>
-  <a class="nav-tournify" href="https://tournifyapp.com/live/porto26/schedule" target="_blank" rel="noopener" title="Live Schedule on Tournify" hidden style="display:none">
+  <a class="nav-tournify" href="https://tournifyapp.com/live/porto26/schedule" target="_blank" rel="noopener" title="Live Schedule on Tournify">
     <img src="https://tournifyapp.com/favicon.ico" alt="Tournify" width="16" height="16">
     <span>Live Schedule</span>
   </a>
-  <button class="nav-cta" id="nav-cta" onclick="document.getElementById('register').scrollIntoView({behavior:'smooth'})"></button>
+  <button class="nav-cta is-closed" id="nav-cta" disabled aria-disabled="true"></button>
   <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
 </nav>
 <div class="mobile-menu" id="mobile-menu">
   <ul id="mobile-nav-links"></ul>
-  <a href="https://tournifyapp.com/live/porto26/schedule" target="_blank" rel="noopener" style="align-items:center;gap:8px;margin-top:1.25rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);text-decoration:none;display:none" hidden>
+  <a href="https://tournifyapp.com/live/porto26/schedule" target="_blank" rel="noopener" style="align-items:center;gap:8px;margin-top:1.25rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);text-decoration:none;display:flex">
     <img src="https://tournifyapp.com/favicon.ico" alt="" width="18" height="18">Live Schedule
   </a>
 </div>
@@ -458,7 +461,7 @@ footer{background:#050505;border-top:1px solid rgba(29,191,171,.08);padding:2.5r
       </div>
     </div>
     <div class="hero-btns">
-      <button class="btn-primary" id="hero-cta1" onclick="document.getElementById('register').scrollIntoView({behavior:'smooth'})"></button>
+      <button class="btn-primary is-closed" id="hero-cta1" disabled aria-disabled="true"></button>
       <button class="btn-outline" id="hero-cta2" onclick="document.getElementById('sponsors').scrollIntoView({behavior:'smooth'})"></button>
     </div>
   </div>
@@ -504,10 +507,13 @@ footer{background:#050505;border-top:1px solid rgba(29,191,171,.08);padding:2.5r
 
 <!-- REGISTER CTA -->
 <section class="register-cta" id="register">
-  <div class="eyebrow">Registration is Open!</div>
-  <h2>REGISTER YOUR<br>TEAM TODAY</h2>
-  <p>Spots are limited and filled on a first come, first served basis — secure your place at Porto '26 now. Fill in the form and we'll confirm your registration shortly.</p>
-  <a href="https://docs.google.com/forms/d/e/1FAIpQLScFDL4smj05qH39SwvpMLKIlHDyiXFrkCg20QeYweyo_YDuGQ/viewform" target="_blank" rel="noopener" class="btn-dark">Register Your Team Here</a>
+  <div class="eyebrow">Registration Closed</div>
+  <h2>REGISTRATION<br>IS NOW CLOSED</h2>
+  <p>Thank you to every team that signed up for Porto '26! Follow the fixtures, results and standings live on Tournify.</p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+    <span class="btn-dark is-closed" aria-disabled="true">Registration Closed</span>
+    <a href="https://tournifyapp.com/live/porto26/schedule" target="_blank" rel="noopener" class="btn-dark tournify-btn"><img src="https://tournifyapp.com/favicon.ico" alt="Tournify" width="18" height="18">Live Schedule on Tournify ↗</a>
+  </div>
 </section>
 
 <!-- SCHEDULE -->
@@ -521,7 +527,9 @@ footer{background:#050505;border-top:1px solid rgba(29,191,171,.08);padding:2.5r
     </div>
     <div class="sched-content active" id="sched-day1"></div>
     <div class="sched-content" id="sched-day2"></div>
-    <p class="placeholder-note">[PLACEHOLDER — Final schedule subject to number of registered teams]</p>
+    <div style="text-align:center;margin-top:2rem">
+      <a href="https://tournifyapp.com/live/porto26/schedule" target="_blank" rel="noopener" class="btn-outline tournify-btn"><img src="https://tournifyapp.com/favicon.ico" alt="Tournify" width="18" height="18">View Live Fixtures &amp; Results on Tournify ↗</a>
+    </div>
   </div>
 </section>
 
